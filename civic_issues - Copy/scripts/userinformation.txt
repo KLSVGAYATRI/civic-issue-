@@ -1,0 +1,8 @@
+Email: medical.staff@civicissues.local, Password: staff123
+Email: road.staff@civicissues.local, Password: staff123
+Email: sanitation.staff@civicissues.local, Password: staff123
+Email: fire.staff@civicissues.local, Password: staff123
+Email: electricity.staff@civicissues.local, Password: staff123
+The admin user is:
+
+Email: admin@civicissues.local, Password: admin123

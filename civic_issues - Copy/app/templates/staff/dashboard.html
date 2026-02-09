@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Department Queue{% endblock %}
+{% block content %}
+<section>
+    <h2>{{ current_user.department.name if current_user.department else 'All Departments' }} Queue</h2>
+    <div class="admin-stats">
+        <article><h3>Total</h3><p>{{ counts.total }}</p></article>
+        <article><h3>In Progress</h3><p>{{ counts.in_progress }}</p></article>
+        <article><h3>On Hold</h3><p>{{ counts.on_hold }}</p></article>
+        <article><h3>Resolved</h3><p>{{ counts.resolved }}</p></article>
+    </div>
+    {% if issues %}
+    <table class="issues-table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Severity</th>
+                <th>Sensitivity</th>
+                <th>Submitted</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for issue in issues %}
+            <tr class="{% if issue.sensitivity_flag %}sensitive{% endif %}">
+                <td>{{ issue.title }}</td>
+                <td>{{ issue.status.replace('_', ' ')|title }}</td>
+                <td>{{ '%.2f'|format(issue.priority_score) }}</td>
+                <td>{{ issue.severity_level|title }}</td>
+                <td>{{ issue.sensitivity_level|title }}</td>
+                <td>{{ issue.created_at|replace('T', ' ') }}</td>
+                <td><a href="{{ url_for('staff.issue_detail', issue_id=issue.id) }}">Details</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No issues assigned at the moment.</p>
+    {% endif %}
+</section>
+{% endblock %}

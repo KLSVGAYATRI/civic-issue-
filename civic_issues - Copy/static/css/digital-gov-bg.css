@@ -1,0 +1,5 @@
+/* digital-government-bg.jpg is a placeholder. Replace with your actual image file if needed. */
+body.digital-gov-bg {
+    background: url('/static/img/digital-government-bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+}

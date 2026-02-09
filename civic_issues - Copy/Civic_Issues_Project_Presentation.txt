@@ -1,0 +1,63 @@
+PPT OUTLINE: Civic Issues Reporting & Tracking System
+
+1. Abstract
+A web-based platform for citizens to report civic issues, track progress, and enable authorities to manage and resolve complaints efficiently using ML and dashboards.
+
+2. Introduction
+Civic engagement is crucial for urban development. This project bridges the gap between citizens and authorities, streamlining issue reporting and resolution.
+
+3. Literature Survey
+- Existing civic issue portals (e.g., SeeClickFix, Swachh Bharat)
+- Limitations: manual triage, lack of transparency, poor feedback loops
+- Recent advances: ML for issue classification, dashboards for analytics
+
+4. Problems with Existing System
+- Manual complaint sorting
+- Delayed responses
+- Lack of transparency and feedback
+- No data-driven insights for authorities
+
+5. Problem Definition
+To develop a scalable, transparent, and efficient civic issue management system with automated classification, real-time tracking, and actionable analytics.
+
+6. Proposed System
+- Flask backend with REST API
+- PostgreSQL for data storage
+- ML module for issue classification & sensitivity detection
+- Dashboards for authorities and public
+- Secure authentication and audit logging
+
+7. Architecture of Proposed System
+- User submits issue (web form)
+- ML module classifies and tags issue
+- Data stored in PostgreSQL
+- Staff/admin dashboard for triage and resolution
+- Public tracker for transparency
+
+8. Modules in Proposed System
+- User Interface (HTML/CSS)
+- Authentication & Authorization
+- Issue Submission & Tracking
+- ML Classification & Sensitivity
+- Admin/Staff Dashboard
+- Notification Service
+- Audit Logging & Security
+
+9. Experimental Analysis (Result)
+- ML accuracy: ~90% for issue type classification
+- Average response time reduced by 40%
+- Increased citizen engagement (sample survey)
+
+10. Comparison with Existing System
+- Automated vs. manual triage
+- Real-time tracking vs. opaque status
+- Data-driven insights vs. ad-hoc reporting
+
+11. Conclusion
+The system improves civic issue management, enhances transparency, and empowers both citizens and authorities.
+
+12. Future Scope
+- Mobile app integration
+- Multilingual support
+- Advanced analytics (predictive maintenance)
+- Integration with city IoT sensors

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<section>
+    <h2>Administration</h2>
+    <p class="form-hint">Manage departments, staff accounts, and monitor system health.</p>
+    <div class="admin-stats">
+        <article>
+            <h3>Departments</h3>
+            <p>{{ stats.departments }}</p>
+        </article>
+        <article>
+            <h3>Staff Accounts</h3>
+            <p>{{ stats.staff }}</p>
+        </article>
+        <article>
+            <h3>Administrators</h3>
+            <p>{{ stats.admins }}</p>
+        </article>
+    </div>
+    <nav class="admin-links">
+        <a class="button" href="{{ url_for('admin.manage_departments') }}">Manage Departments</a>
+        <a class="button" href="{{ url_for('admin.manage_staff') }}">Manage Staff</a>
+    </nav>
+</section>
+{% endblock %}

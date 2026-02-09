@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ department.name }} Dashboard{% endblock %}
+{% block content %}
+<section>
+    <h2>{{ department.name }} Dashboard</h2>
+    <p>{{ department.description }}</p>
+    {% if issues %}
+        <table class="issues-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Sensitivity</th>
+                    <th>Submitted</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for issue in issues %}
+                    <tr class="{% if issue.sensitivity_flag %}sensitive{% endif %}">
+                        <td>{{ issue.title }}</td>
+                        <td>{{ issue.status }}</td>
+                        <td>{{ '%.2f'|format(issue.priority_score) }}</td>
+                        <td>{% if issue.sensitivity_flag %}Restricted{% else %}Public{% endif %}</td>
+                        <td>{{ issue.created_at|replace('T', ' ') }}</td>
+                        <td><a href="{{ url_for('web.issue_detail', issue_id=issue.id) }}">Details</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No issues currently assigned.</p>
+    {% endif %}
+</section>
+{% endblock %}

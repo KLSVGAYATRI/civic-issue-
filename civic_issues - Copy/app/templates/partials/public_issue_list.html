@@ -1,0 +1,18 @@
+{% if issues %}
+    <ul class="issue-list">
+        {% for issue in issues %}
+            <li>
+                <article>
+                    <h3>{{ issue.title }}</h3>
+                    <p><strong>Location:</strong> {{ issue.location }}</p>
+                    <p><strong>Status:</strong> {{ issue.status }}</p>
+                    <p><strong>Department:</strong> {{ issue.department or 'Unassigned' }}</p>
+                    <p><strong>Severity:</strong> {{ issue.severity_level|default('N/A')|title }}</p>
+                    <p><strong>Submitted:</strong> {{ issue.created_at|replace('T', ' ') }}</p>
+                </article>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No issues available yet.</p>
+{% endif %}

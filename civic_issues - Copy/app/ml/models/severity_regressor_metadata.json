@@ -1,0 +1,8 @@
+{
+  "model_type": "severity_regressor",
+  "algorithm": "TF-IDF + GradientBoostingRegressor",
+  "rmse": 0.07281106524847206,
+  "mae": 0.05943656901449822,
+  "r2": 0.8264897763616001,
+  "trained_date": "2026-02-05T20:36:54.589768"
+}

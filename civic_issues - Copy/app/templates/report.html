@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Report an Issue{% endblock %}
+{% block content %}
+<section class="form-section">
+    <h2>Report an Issue</h2>
+    <form method="post" enctype="multipart/form-data" class="issue-form">
+        <label for="title">Title</label>
+        <input id="title" name="title" type="text" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="6" required></textarea>
+
+        <label for="location">Location</label>
+        <input id="location" name="location" type="text" required>
+
+        <label for="reporter_name">Your Name (optional)</label>
+        <input id="reporter_name" name="reporter_name" type="text">
+
+        <label for="reporter_contact">Contact (optional, encrypted)</label>
+        <input id="reporter_contact" name="reporter_contact" type="text">
+
+        <fieldset class="notification-options">
+            <legend>Email Notifications</legend>
+            <p class="help-text">Receive email updates when your issue status changes.</p>
+            
+            <label for="notification_email">Email Address (optional)</label>
+            <input id="notification_email" name="notification_email" type="email" placeholder="your@email.com">
+            
+            <div class="checkbox-group">
+                <input id="notify_on_status_change" name="notify_on_status_change" type="checkbox" value="1">
+                <label for="notify_on_status_change" class="checkbox-label">
+                    Notify me when the status of my issue changes
+                </label>
+            </div>
+            <p class="help-text small">Your email is encrypted and only used for notifications.</p>
+        </fieldset>
+
+        <label for="attachments">Attachments (optional)</label>
+        <input id="attachments" name="attachments" type="file" multiple>
+
+        <button type="submit">Submit Issue</button>
+    </form>
+</section>
+{% endblock %}

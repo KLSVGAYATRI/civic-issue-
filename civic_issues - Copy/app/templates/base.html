@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Smart Civic Issue Platform{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            
+            <a href="{{ url_for('web.home') }}" class="brand">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="brand-logo">
+                <span><h2>Smart Civic Issue Platform</h2></span>
+            </a>
+            <nav class="main-nav">
+                <a href="{{ url_for('web.report_issue') }}">File a Complaint</a>
+                <a href="{{ url_for('web.track_issue') }}">Track Issue</a>
+                <a href="{{ url_for('web.public_tracker_page') }}">Public Tracker</a>
+                {% if current_user.is_authenticated %}
+                    {% if current_user.role == 'admin' %}
+                    <a href="{{ url_for('admin.dashboard') }}">Admin Panel</a>
+                    {% elif current_user.role == 'staff' %}
+                    <a href="{{ url_for('staff.dashboard') }}">Staff Dashboard</a>
+                    {% endif %}
+                    <a href="{{ url_for('auth.logout') }}">Logout ({{ current_user.full_name.split()[0] }})</a>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}">Staff Login</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flash-messages">
+                    {% for category, message in messages %}
+                        <li class="flash {{ category }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="{{ url_for('web.report_issue') }}">Report Issue</a>
+                <a href="{{ url_for('web.track_issue') }}">Track Issue</a>
+                <a href="{{ url_for('web.public_tracker_page') }}">Public Tracker</a>
+            </div>
+            <small>&copy; {{ config.get('YEAR', 2025) }} Civic Engagement Lab. All rights reserved.</small>
+        </div>
+    </footer>
+</body>
+</html>

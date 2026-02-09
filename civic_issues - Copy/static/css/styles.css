@@ -1,0 +1,102 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f5f7fa;
+    color: #222;
+}
+
+.site-header, .site-footer {
+    background: #2b4c7e;
+    color: #fff;
+    padding: 1rem 2rem;
+}
+
+.site-header a {
+    color: #fff;
+    text-decoration: none;
+}
+
+main {
+    padding: 2rem;
+}
+
+.issue-form {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 540px;
+}
+
+.issue-form input,
+.issue-form textarea,
+.issue-form button {
+    padding: 0.6rem;
+    border-radius: 4px;
+    border: 1px solid #cbd5e0;
+}
+
+.issue-form button {
+    background: #2b4c7e;
+    color: #fff;
+    cursor: pointer;
+}
+
+.flash-messages {
+    list-style: none;
+    padding: 0;
+}
+
+.flash {
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 4px;
+}
+
+.flash.success {
+    background: #38a169;
+    color: #fff;
+}
+
+.flash.error {
+    background: #e53e3e;
+    color: #fff;
+}
+
+.issues-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.issues-table th,
+.issues-table td {
+    border: 1px solid #d1d5db;
+    padding: 0.6rem;
+    text-align: left;
+}
+
+.issues-table tr.sensitive {
+    background: #fde68a;
+}
+
+.issue-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+}
+
+.issue-list article {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 6px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+}
+
+.button {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    background: #2b4c7e;
+    color: #fff;
+    border-radius: 4px;
+    text-decoration: none;
+}

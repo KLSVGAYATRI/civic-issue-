@@ -1,0 +1,14 @@
+{
+  "model_type": "department_classifier",
+  "algorithm": "TF-IDF + LinearSVC",
+  "accuracy": 1.0,
+  "weighted_f1": 1.0,
+  "department_labels": [
+    "Electricity",
+    "Fire",
+    "Medical",
+    "Road",
+    "Sanitation"
+  ],
+  "trained_date": "2026-02-05T20:35:38.132629"
+}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Issue Detail{% endblock %}
+{% block content %}
+<section>
+    <h2>{{ view.title }}</h2>
+    <p><strong>Status:</strong> {{ view.status.replace('_', ' ')|title }}</p>
+    <p><strong>Priority Score:</strong> {{ '%.2f'|format(view.priority_score) }} | {{ view.severity_level|title }}</p>
+    <p><strong>Sensitivity:</strong> {{ view.sensitivity_level|title }}</p>
+    <p><strong>Department:</strong> {{ issue.department.name if issue.department else 'Unassigned' }}</p>
+    <p><strong>Tracking Code:</strong> {{ view.tracking_code }}</p>
+    <h3>Description</h3>
+    <p>{{ view.description }}</p>
+    <h3>Reporter</h3>
+    <p>Name: {{ view.reporter_name or 'Redacted' }}</p>
+    <p>Contact: {{ view.reporter_contact or 'Redacted' }}</p>
+    <p>Location: {{ issue.location }}</p>
+</section>
+<section>
+    <h3>Update Status</h3>
+    <form method="post" action="{{ url_for('staff.update_status', issue_id=issue.id) }}" class="issue-form">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+            <option value="queued" {% if issue.status == 'queued' %}selected{% endif %}>Queued</option>
+            <option value="in_progress" {% if issue.status == 'in_progress' %}selected{% endif %}>In Progress</option>
+            <option value="on_hold" {% if issue.status == 'on_hold' %}selected{% endif %}>On Hold</option>
+            <option value="resolved" {% if issue.status == 'resolved' %}selected{% endif %}>Resolved</option>
+            <option value="closed" {% if issue.status == 'closed' %}selected{% endif %}>Closed</option>
+        </select>
+
+        <label for="note">Note</label>
+        <textarea id="note" name="note" rows="3"></textarea>
+
+        <button type="submit">Update Status</button>
+    </form>
+</section>
+<section>
+    <h3>Assign Issue</h3>
+    <form method="post" action="{{ url_for('staff.assign_issue', issue_id=issue.id) }}" class="issue-form">
+        <label for="assignee_id">Assign to staff</label>
+        <select id="assignee_id" name="assignee_id">
+            <option value="">-- Select --</option>
+            {% for teammate in teammates %}
+            <option value="{{ teammate.id }}" {% if issue.assigned_to and teammate.id == issue.assigned_to.id %}selected{% endif %}>{{ teammate.full_name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Assign</button>
+    </form>
+</section>
+<section>
+    <h3>History</h3>
+    {% if issue.history %}
+    <ul class="timeline">
+        {% for entry in issue.history %}
+        <li>
+            <p><strong>{{ entry.created_at }}</strong> — {{ entry.from_status or 'New' }} → {{ entry.to_status or issue.status }}</p>
+            {% if entry.note %}<p>{{ entry.note }}</p>{% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No history recorded yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

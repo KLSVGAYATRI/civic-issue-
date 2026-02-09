@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Smart Civic Issue Platform{% endblock %}
+{% block content %}
+<section class="home-hero">
+    <h2>Report civic issues and get real-time updates</h2>
+    <p>The Smart Civic Issue-Reporting Platform routes your complaint to the right department, prioritises urgent cases, and keeps sensitive information secure.</p>
+    <div class="hero-actions">
+        <a class="button" href="{{ url_for('web.report_issue') }}">Report an Issue</a>
+        <a class="button secondary" href="{{ url_for('web.track_issue') }}">Track an Issue</a>
+        <a class="button secondary" href="{{ url_for('web.public_tracker_page') }}">View Public Tracker</a>
+    </div>
+</section>
+
+<!-- Analytics Section -->
+<section class="analytics-section">
+    <h3>Platform Statistics</h3>
+    
+    <!-- Summary Cards -->
+    <div class="stats-cards">
+        <div class="stat-card total">
+            <span class="stat-number">{{ analytics.total }}</span>
+            <span class="stat-label">Total Issues</span>
+        </div>
+        <div class="stat-card resolved">
+            <span class="stat-number">{{ analytics.resolved }}</span>
+            <span class="stat-label">Resolved</span>
+        </div>
+        <div class="stat-card in-progress">
+            <span class="stat-number">{{ analytics.in_progress }}</span>
+            <span class="stat-label">In Progress</span>
+        </div>
+        <div class="stat-card pending">
+            <span class="stat-number">{{ analytics.pending }}</span>
+            <span class="stat-label">Pending</span>
+        </div>
+    </div>
+
+    <!-- Department Progress -->
+    <div class="dept-stats">
+        <h4>Department-wise Progress</h4>
+        {% for dept in analytics.departments %}
+        <div class="dept-row">
+            <div class="dept-name">{{ dept.name }}</div>
+            <div class="dept-bar-container">
+                <div class="dept-bar">
+                    {% if dept.total > 0 %}
+                    {% set resolved_pct = (dept.resolved / dept.total * 100)|round(1) %}
+                    {% set progress_pct = (dept.in_progress / dept.total * 100)|round(1) %}
+                    {% set pending_pct = (dept.pending / dept.total * 100)|round(1) %}
+                    <div class="bar-segment resolved" style="width:{{ resolved_pct }}%" title="Resolved: {{ dept.resolved }}"></div>
+                    <div class="bar-segment in-progress" style="width:{{ progress_pct }}%" title="In Progress: {{ dept.in_progress }}"></div>
+                    <div class="bar-segment pending" style="width:{{ pending_pct }}%" title="Pending: {{ dept.pending }}"></div>
+                    {% else %}
+                    <div class="bar-segment empty" style="width:100%"></div>
+                    {% endif %}
+                </div>
+                <span class="dept-count">{{ dept.total }} issues</span>
+            </div>
+        </div>
+        {% endfor %}
+        <div class="legend">
+            <span class="legend-item"><span class="legend-color resolved"></span> Resolved</span>
+            <span class="legend-item"><span class="legend-color in-progress"></span> In Progress</span>
+            <span class="legend-item"><span class="legend-color pending"></span> Pending</span>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h3>Recent Public Issues</h3>
+    {% include "partials/public_issue_list.html" %}
+</section>
+{% endblock %}

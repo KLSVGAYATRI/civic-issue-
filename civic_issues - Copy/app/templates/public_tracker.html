@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Public Tracker{% endblock %}
+{% block content %}
+<section>
+    <h2>Live Public Issues</h2>
+    <p>Only non-sensitive cases appear here. Personal details are always redacted.</p>
+
+    <!-- Map placeholder – replace with Leaflet/Mapbox integration when coordinates are available -->
+    <div id="map-placeholder" style="height:200px;background:#e9ecef;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;border-radius:4px;">
+        <span style="color:#6c757d;">[Map placeholder – enable when geo coordinates are collected]</span>
+    </div>
+
+    {% include "partials/public_issue_list.html" %}
+
+    {% if pagination %}
+    <nav class="pagination" style="margin-top:1rem;">
+        {% if pagination.has_prev %}
+        <a href="{{ url_for('web.public_tracker_page', page=pagination.prev_num) }}">&laquo; Previous</a>
+        {% endif %}
+        <span style="margin:0 0.5rem;">Page {{ pagination.page }} of {{ pagination.pages }}</span>
+        {% if pagination.has_next %}
+        <a href="{{ url_for('web.public_tracker_page', page=pagination.next_num) }}">Next &raquo;</a>
+        {% endif %}
+    </nav>
+    {% endif %}
+</section>
+{% endblock %}

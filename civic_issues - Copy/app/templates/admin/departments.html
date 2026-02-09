@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Manage Departments{% endblock %}
+{% block content %}
+<section>
+    <h2>Departments</h2>
+    <form method="post" class="issue-form">
+        <label for="name">Name</label>
+        <input id="name" name="name" required>
+
+        <label for="slug">Slug</label>
+        <input id="slug" name="slug" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="3"></textarea>
+
+        <label for="contact_email">Contact Email</label>
+        <input id="contact_email" name="contact_email" type="email">
+
+        <button type="submit">Add Department</button>
+    </form>
+</section>
+<section>
+    <h3>Existing Departments</h3>
+    <table class="issues-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Slug</th>
+                <th>Active</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for dept in departments %}
+            <tr>
+                <td>{{ dept.name }}</td>
+                <td>{{ dept.slug }}</td>
+                <td>{{ 'Yes' if dept.is_active else 'No' }}</td>
+                <td>
+                    <form method="post" action="{{ url_for('admin.toggle_department', department_id=dept.id) }}">
+                        <button type="submit">Toggle Active</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

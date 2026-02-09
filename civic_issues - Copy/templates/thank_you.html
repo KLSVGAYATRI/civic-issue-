@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Thank You{% endblock %}
+{% block content %}
+<section>
+    <h2>Thank You</h2>
+    <p>Your issue has been logged with reference ID <strong>{{ issue_id }}</strong>.</p>
+    <p>We will notify the relevant department for resolution.</p>
+    <a class="button" href="{{ url_for('web.home') }}">Return to Tracker</a>
+</section>
+{% endblock %}

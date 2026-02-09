@@ -1,0 +1,10 @@
+{
+  "model_type": "sensitivity_detector",
+  "algorithm": "TF-IDF + LogisticRegression (balanced)",
+  "accuracy": 0.987,
+  "roc_auc": 0.9911545435685207,
+  "precision": 0.9330143540669856,
+  "recall": 0.9420289855072463,
+  "f1_score": 0.9375,
+  "trained_date": "2026-02-05T20:37:21.423066"
+}

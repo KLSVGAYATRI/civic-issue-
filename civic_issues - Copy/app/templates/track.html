@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Track Your Issue{% endblock %}
+{% block content %}
+<section class="form-section">
+    <h2>Track an Issue</h2>
+    <form method="post" class="issue-form">
+        <label for="issue_id">Tracking Code</label>
+        <input id="issue_id" name="issue_id" placeholder="e.g., a1b2c3d4e5f6" required>
+
+        <label for="contact">Contact (email or phone used during submission)</label>
+        <input id="contact" name="contact" required>
+
+        <button type="submit">Track</button>
+    </form>
+</section>
+{% if issue %}
+<section>
+    <h3>Status Overview</h3>
+    <p><strong>Title:</strong> {{ issue.title }}</p>
+    <p><strong>Status:</strong> {{ issue.status }}</p>
+    <p><strong>Department:</strong> {{ issue.department or 'Unassigned' }}</p>
+    <p><strong>Description:</strong> {{ issue.description }}</p>
+</section>
+{% endif %}
+{% endblock %}

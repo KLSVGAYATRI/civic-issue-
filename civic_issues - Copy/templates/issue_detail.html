@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Issue Detail{% endblock %}
+{% block content %}
+<section>
+    <h2>{{ issue.title }}</h2>
+    <dl class="issue-detail">
+        <dt>Status</dt><dd>{{ issue.status }}</dd>
+        <dt>Department</dt><dd>{{ issue.department or 'Unassigned' }}</dd>
+        <dt>Priority Score</dt><dd>{{ '%.2f'|format(issue.priority_score) }}</dd>
+        <dt>Sensitivity</dt><dd>{% if issue.sensitivity_flag %}Restricted{% else %}Public{% endif %}</dd>
+        <dt>Sensitivity Reason</dt><dd>{{ issue.sensitivity_reason or '—' }}</dd>
+        <dt>Location</dt><dd>{{ issue.location }}</dd>
+        <dt>Submitted</dt><dd>{{ issue.created_at|replace('T', ' ') }}</dd>
+        <dt>Updated</dt><dd>{{ issue.updated_at|replace('T', ' ') }}</dd>
+        <dt>Reporter Contact</dt><dd>{{ issue.reporter_contact or 'Redacted' }}</dd>
+    </dl>
+    <section>
+        <h3>Description</h3>
+        <p>{{ issue.description }}</p>
+    </section>
+    {% if issue.attachments %}
+        <section>
+            <h3>Attachments</h3>
+            <ul>
+                {% for attachment in issue.attachments %}
+                    <li><a href="{{ attachment.path }}">{{ attachment.filename }}</a></li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+</section>
+{% endblock %}

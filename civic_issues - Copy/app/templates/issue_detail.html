@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Issue Detail{% endblock %}
+{% block content %}
+<section class="issue-detail-view">
+    <header>
+        <h2>{{ issue.title }}</h2>
+        <p class="meta">
+            <span class="badge">{{ issue.status.replace('_', ' ')|title }}</span>
+            <span class="badge severity">{{ issue.severity_level|default('N/A')|title }} Severity</span>
+        </p>
+    </header>
+
+    <dl class="issue-detail">
+        <dt>Department</dt>
+        <dd>{{ issue.department or 'Unassigned' }}</dd>
+
+        <dt>Location</dt>
+        <dd>{{ issue.location }}</dd>
+
+        <dt>Submitted</dt>
+        <dd>{{ issue.created_at|replace('T', ' ') }}</dd>
+
+        <dt>Priority Score</dt>
+        <dd>{{ '%.2f'|format(issue.priority_score or 0) }}</dd>
+
+        <dt>Severity Score</dt>
+        <dd>{{ '%.2f'|format(issue.severity_score or 0) }}</dd>
+    </dl>
+
+    <section class="issue-description">
+        <h3>Description</h3>
+        <p>{{ issue.description }}</p>
+    </section>
+
+    <footer class="issue-actions">
+        <a href="{{ url_for('web.public_tracker_page') }}" class="link">Back to public tracker</a>
+        <a href="{{ url_for('web.track_issue') }}" class="link">Check issue status</a>
+    </footer>
+</section>
+{% endblock %}
